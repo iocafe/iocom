@@ -27,8 +27,7 @@ if (DEFINED ESP_PLATFORM)
   set(requires, "eosal")
 
   # Set include paths
-  set(includes $ENV{E_ROOT}/eosal)
-  list(APPEND includes $ENV{E_ROOT}/iocom)
+  set(includes $ENV{E_ROOT}/${E_PROJECT})
 
   # Register eosal as ESP-IDF component.
   idf_component_register(SRCS "${srcs}" 

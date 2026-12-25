@@ -17,7 +17,7 @@
 #ifndef MBEDTLS_CERTIFICATE_H_
 #define MBEDTLS_CERTIFICATE_H_
 #include "makecertificate.h"
-#include "extensions/tls/mbedtls/osal_mbedtls36.h"
+#include "extensions/tls/mbedtls4/osal_mbedtls4.h"
 
 /* Load RSA key from persistent storage.
  */

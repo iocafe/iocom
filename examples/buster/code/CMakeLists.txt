@@ -28,8 +28,8 @@ list(APPEND requires "ioserver")
 list(APPEND requires "iodevice")
 
 set(includes ${E_INCLUDE_DIRS})
-list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/ioserver")
-list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/iodevice")
+# list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/ioserver")
+# list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/iodevice")
 # list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/buster")
 
 # Set include path for the project and for IO pin and communication signal configuration (for this hardware).

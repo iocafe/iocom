@@ -26,15 +26,7 @@ if (DEFINED ESP_PLATFORM)
   list(APPEND requires "iocom")
 
   # Set include paths.
-  set(includes "$ENV{E_ROOT}/eosal")
-  list(APPEND includes "$ENV{E_ROOT}/iocom")
-  list(APPEND includes "$ENV{E_ROOT}/pins")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/nodeconf")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/ioserver")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/lighthouse")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/deviceinfo")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/devicedir")
-  list(APPEND includes "$ENV{E_ROOT}/iocom/extensions/${E_PROJECT}")
+  set(includes "$ENV{E_ROOT}/iocom/extensions/${E_PROJECT}")
 
   # Register eosal as ESP-IDF component.
   idf_component_register(SRCS "${srcs}" 
