@@ -136,7 +136,7 @@ static osalStatus ioc_security_notify2(
 {
     iocBServerNetwork *n;
     iocSecurityStatus *ss;
-    os_char *text = OS_NULL;
+    os_char *text;
     osalStatus s = OSAL_STATUS_FAILED;
     os_int i;
 
@@ -162,11 +162,11 @@ static osalStatus ioc_security_notify2(
         switch (code)
         {
             case IOC_NOTE_NEW_IO_DEVICE:
-                text =  "NEW DEVICE";
-                /* continues... */
-
             case IOC_NOTE_WRONG_IO_DEVICE_PASSWORD:
-                if (text == OS_NULL) {
+                if (code == IOC_NOTE_NEW_IO_DEVICE) {
+                    text =  "NEW DEVICE";
+                }
+                else {
                     text = os_strcmp(note->password, osal_str_empty) ? "WRONG PASSWORD" : "NO PASSWORD";
                 }
                 ioc_set_notification(ss->new_device, ss->new_device_timer, ss->new_device_is_set,

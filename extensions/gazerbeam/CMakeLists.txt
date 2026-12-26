@@ -18,6 +18,7 @@ if (DEFINED ESP_PLATFORM)
   # The component depends on: 
   set(requires "eosal")
   list(APPEND requires "iocom")
+  list(APPEND requires "pins")
 
   # Set include paths.
   set(includes "$ENV{E_ROOT}/iocom/extensions/${E_PROJECT}")

@@ -17,10 +17,12 @@ if (DEFINED ESP_PLATFORM)
    # Add ESP32 component directories. This will make the components available
   # for the project and also build them if needed.
   set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
-  list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/ioserver")
-  list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/iodevice")
+  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/ioserver")
+  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/iodevice")
   list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
 
+  # list(APPEND COMPONENTS "code")
+  
   # Enable iocom dynamic memory block code. Buster example uses dynamic memory blocks 
   # for storing configuration and state information, so this is needed. 
   add_definitions(-DIOC_DYNAMIC_MBLK_CODE=1) 

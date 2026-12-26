@@ -50,7 +50,9 @@ osalStatus AbstractApplication::init_application_basics(
     AbstractAppParams *prm)
 {
     osPersistentParams persistentprm;
+#if OSAL_MICROCONTROLLER == 0
     os_char buf4[4];
+#endif
     osalStatus s;
 
     /* Setup error handling. Here we select to keep track of network state. We could also

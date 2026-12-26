@@ -29,8 +29,15 @@ list(APPEND requires "iodevice")
 
 # Set include path for the project and for IO pin and communication signal configuration (for this hardware).
 set(includes ${E_INCLUDE_DIRS})
-list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
-list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
+# list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
+#list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
+
+set(priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
+list(APPEND priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
+
+set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
+# list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
+  
 
 # Register eosal as ESP-IDF component.
-idf_component_register(SRCS "${srcs}" INCLUDE_DIRS "${includes}" REQUIRES "${requires}" )
+idf_component_register(SRCS "${srcs}" INCLUDE_DIRS "${includes}" PRIV_INCLUDE_DIRS "${priv_includes}" REQUIRES "${requires}" )
