@@ -56,8 +56,12 @@ def error(message):
     # The exit status must be non-zero as well, so that the channel
     # "build -> config_to_c_code.py -> generate_c_code.py" ends up reporting a
     # failure instead of succeeding when no C code was generated.
+    #
+    # sys.exit() instead of exit(): exit() is injected by the site module, so it
+    # is a NameError under "python -S" or in an embedded interpreter, and that
+    # NameError would hide the message below.
     sys.stderr.write("generate_c_code.py: " + message + "\n")
-    exit(1)
+    sys.exit(1)
 
 def append_subdirectories(subdirs, path):
     try:
@@ -358,14 +362,16 @@ def mymain():
         if not os.path.isdir(confpath):
             error("Configuration path '" + confpath + "' is not a directory.")
 
-        # sourcepaths.append('/coderoot/iocom/examples/candy/config')
-        # sourcepaths.append('/coderoot/iocom/examples/gina/config')
+    # The arguments are normally given on the command line. These commented-out
+    # assignments are kept as an example for running the script by hand.
+    # sourcepaths.append('/coderoot/iocom/examples/candy/config')
+    # sourcepaths.append('/coderoot/iocom/examples/gina/config')
 
-        # 'python c:/coderoot/iocom/scripts/generate_c_code.py c:/coderoot/iocom/examples/buster/config -r c:/coderoot -p python -d c:/coderoot/iocom/examples/minion,grumpy -l c:/coderoot/iocom/extensions/ioserver -a controller-static'
-        # sourcepaths.append('/coderoot/iocom/examples/buster/config')
-        # slavedevices.append("c:/coderoot/iocom/examples/minion,grumpy")
-        # conflibs.append("c:/coderoot/iocom/extensions/ioserver")
-        # server_flag = "controller-static"
+    # 'python c:/coderoot/iocom/scripts/generate_c_code.py c:/coderoot/iocom/examples/buster/config -r c:/coderoot -p python -d c:/coderoot/iocom/examples/minion,grumpy -l c:/coderoot/iocom/extensions/ioserver -a controller-static'
+    # sourcepaths.append('/coderoot/iocom/examples/buster/config')
+    # slavedevices.append("c:/coderoot/iocom/examples/minion,grumpy")
+    # conflibs.append("c:/coderoot/iocom/extensions/ioserver")
+    # server_flag = "controller-static"
     
     if platform.system() == 'Windows':
         MYPYTHON = 'python'
