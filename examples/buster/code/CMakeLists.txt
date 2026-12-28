@@ -5,7 +5,7 @@
 # This component CMakeLists.txt file lists source files and registers the component
 # to the ESP32 build system using idf_component_register.
 #
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.22)
 
 # Project name.
 set(E_PROJECT "buster")
@@ -24,7 +24,6 @@ file(GLOB srcs "${COMPONENT_PATH}/*.c" "${COMPONENT_PATH}/*.cpp")
 
 # This project depends on: 
 set(requires ${E_REQUIRES})
-list(APPEND requires "ioserver")
 list(APPEND requires "iodevice")
 
 # Set include path for the project and for IO pin and communication signal configuration (for this hardware).
@@ -32,6 +31,8 @@ set(includes ${E_INCLUDE_DIRS})
 # list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
 #list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
 
+# set(priv_includes "${COMPONENT_DIR}")
+# list(APPEND priv_includes "${COMPONENT_DIR}/config/include/${E_HW}")
 set(priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
 list(APPEND priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
 
@@ -41,3 +42,6 @@ set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
 
 # Register eosal as ESP-IDF component.
 idf_component_register(SRCS "${srcs}" INCLUDE_DIRS "${includes}" PRIV_INCLUDE_DIRS "${priv_includes}" REQUIRES "${requires}" )
+
+# Example: disable -Wunused-variable for this component
+target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-missing-field-initializers)

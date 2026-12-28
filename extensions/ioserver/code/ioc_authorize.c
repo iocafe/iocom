@@ -14,7 +14,7 @@
 ****************************************************************************************************
 */
 #include "ioserver.h"
-
+#if IOC_AUTHENTICATION_CODE == IOC_FULL_AUTHENTICATION
 
 /** Working state structure while parsing node configuration.
  */
@@ -301,7 +301,9 @@ static osalStatus ioc_authorize_process_block(
                     if (ioc_check_whitelist(state))
                     {
                         state->valid_user = OS_TRUE;
+#if IOC_AUTHENTICATION_CODE == IOC_FULL_AUTHENTICATION
                         ioc_add_allowed_network(state->allowed_networks, state->mblk_network_name, 0);
+#endif                        
                     }
                 }
             }
@@ -326,7 +328,9 @@ static osalStatus ioc_authorize_process_block(
                     state->valid_user = OS_TRUE;
                     flags = 0;
                     if (!os_strcmp(state->privileges, "admin")) flags |= IOC_AUTH_ADMINISTRATOR;
+#if IOC_AUTHENTICATION_CODE == IOC_FULL_AUTHENTICATION
                     ioc_add_allowed_network(state->allowed_networks, state->mblk_network_name, flags);
+#endif                    
                 }
             }
             return OSAL_SUCCESS;
@@ -545,3 +549,4 @@ static void ioc_authorize_parse_accounts(
 #endif
 }
 
+#endif

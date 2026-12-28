@@ -158,6 +158,7 @@ osalStatus ioc_run_bserver(
         m->sec_timer = *ti;
         ioc_run_security(m);
 
+#if IOC_DYNAMIC_MBLK_CODE
         /* This is used by ioc_upload_cert_chain_or_flash_prog() to trigger check for missing
            IO device certificate chain (new device installation), etc.
          */
@@ -166,6 +167,7 @@ osalStatus ioc_run_bserver(
             m->root->check_cert_chain_etc = OS_FALSE;
             m->check_cert_chain_etc = OS_TRUE;
         }
+#endif        
     }
 
     for (i = 0; i<m->nro_networks; i++)
@@ -224,26 +226,33 @@ static void ioc_setup_bserver_mblks(
     blockprm.nbytes = prm->signals_exp_hdr->mblk_sz;
     blockprm.flags = IOC_MBLK_UP|IOC_FLOOR;
     ioc_initialize_memory_block(&m->exp, OS_NULL, m->root, &blockprm);
-    ioc_mblk_set_signal_header(&m->exp, prm->signals_exp_hdr);
-    /* m->exp.mblk->signal_hdr = exp_mblk_signal_hdr; COULD BE */
+#if IOC_DYNAMIC_MBLK_CODE
+   ioc_mblk_set_signal_header(&m->exp, prm->signals_exp_hdr);
+#endif
 
     blockprm.mblk_name = prm->signals_imp_hdr->mblk_name;
     blockprm.nbytes = prm->signals_imp_hdr->mblk_sz;
     blockprm.flags = IOC_MBLK_DOWN|IOC_FLOOR;
     ioc_initialize_memory_block(&m->imp, OS_NULL, m->root, &blockprm);
+#if IOC_DYNAMIC_MBLK_CODE
     ioc_mblk_set_signal_header(&m->imp, prm->signals_imp_hdr);
+#endif
 
     blockprm.mblk_name = prm->signals_conf_exp_hdr->mblk_name;
     blockprm.nbytes = prm->signals_conf_exp_hdr->mblk_sz;
     blockprm.flags = IOC_MBLK_UP|IOC_FLOOR;
     ioc_initialize_memory_block(&m->conf_exp, OS_NULL, m->root, &blockprm);
+#if IOC_DYNAMIC_MBLK_CODE
     ioc_mblk_set_signal_header(&m->conf_exp, prm->signals_conf_exp_hdr);
+#endif
 
     blockprm.mblk_name = prm->signals_conf_imp_hdr->mblk_name;
     blockprm.nbytes = prm->signals_conf_imp_hdr->mblk_sz;
     blockprm.flags = IOC_MBLK_DOWN|IOC_FLOOR;
     ioc_initialize_memory_block(&m->conf_imp, OS_NULL, m->root, &blockprm);
+#if IOC_DYNAMIC_MBLK_CODE
     ioc_mblk_set_signal_header(&m->conf_imp, prm->signals_conf_imp_hdr);
+#endif
 
     blockprm.mblk_name = "info";
     blockprm.buf = (char*)prm->signal_config;
@@ -389,7 +398,11 @@ static void ioc_setup_bserver_network(
        Note: Device number for accounts is calculated from persistent block number.
      */
     os_memclear(&blockprm, sizeof(blockprm));
+#if IOC_AUTHENTICATION_CODE == IOC_FULL_AUTHENTICATION
     blockprm.device_name = ioc_accounts_device_name;
+#else
+    blockprm.device_name = "?";
+#endif    
     blockprm.device_nr = select - OS_PBNR_ACCOUNTS_1 + 1;
     blockprm.network_name = n->network_name;
 

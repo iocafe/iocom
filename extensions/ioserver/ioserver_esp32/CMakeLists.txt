@@ -12,7 +12,7 @@
 # Since ioserver code is placed in "code" directory for the other build system, the new directory 
 # holds the CmakeList.txt, which compiles and registers the ESP-IDF component.
 #
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.22)
 
 # Project name, is development root folder name for the project.
 set(E_PROJECT "ioserver")

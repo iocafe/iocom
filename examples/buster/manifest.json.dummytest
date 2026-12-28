@@ -1,0 +1,16 @@
+{
+  "platforms": {
+    "esp32": {
+      "dependency": [
+        {
+          "name": "esp32-camera",
+          "version": "^2.0.10",
+          "includes": [
+            "conversions/include",
+            "driver/include"
+          ]
+        }
+      ]
+    }
+  }
+}

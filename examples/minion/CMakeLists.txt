@@ -1,5 +1,5 @@
 # iocom/examples/minion/CmakeLists.txt - Cmake build for Minion.
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.22)
 
 # Set project name (= project root folder name).
 set(E_PROJECT "minion")

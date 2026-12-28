@@ -1,5 +1,5 @@
 # iocom/examples/buster/CmakeLists.txt - make build for Buster IO controller example.
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.22)
 
 # Set project name (= project root folder name).
 set(E_PROJECT "buster")
@@ -14,13 +14,11 @@ if (DEFINED ESP_PLATFORM)
   # Include ESP-IDF build specific eosal settings for the top level cmake. 
   include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-top-level-espidf-setup.txt")
 
-   # Add ESP32 component directories. This will make the components available
-  # for the project and also build them if needed.
+  # Add ESP32 component directories. 
   set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
-  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/ioserver")
-  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/extensions/iodevice")
   list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
 
+  # set(COMPONENTS "code")
   # list(APPEND COMPONENTS "code")
   
   # Enable iocom dynamic memory block code. Buster example uses dynamic memory blocks 

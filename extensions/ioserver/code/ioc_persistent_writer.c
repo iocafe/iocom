@@ -196,9 +196,11 @@ void ioc_upload_cert_chain_or_flash_prog(
         return;
     }
 
+#if IOC_DYNAMIC_MBLK_CODE
     /* If we are not triggered to scan for updates, we have nothing to do.
      */
     if (!m->check_cert_chain_etc) return;
+#endif
 
     /* Synchronize.
      */
