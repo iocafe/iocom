@@ -3,21 +3,32 @@ cmake_minimum_required(VERSION 3.22)
 
 # Set project name (= project root folder name).
 set(E_PROJECT "frank")
-set(E_UP "../../../eosal/osbuild/cmakedefs")
 
-# Set build root environment variable E_ROOT
-include("${E_UP}/eosal-root-path.txt")
+# Set build root environment variable E_ROOT.
+include("${CMAKE_CURRENT_LIST_DIR}/../../../eosal/osbuild/cmakedefs/eosal-root-path.txt")
 
-# Build C code from JSON configuration
+# Build C code from JSON configuration.
 execute_process(COMMAND "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/scripts/config_to_c_code.py")
 
-if("${IDF_TARGET}" STREQUAL "esp32")
+if (DEFINED ESP_PLATFORM)
+  # Include ESP-IDF build specific eosal settings for the top level cmake. 
+  include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-top-level-espidf-setup.txt")
+
+  # Add ESP32 component directories. This will make the components available
+  # for the project and also build them if needed.
+  set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
+  list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
+
+  # Enable iocom dynamic memory block code. Buster example uses dynamic memory blocks 
+  # for storing configuration and state information, so this is needed. 
+  add_definitions(-DIOC_DYNAMIC_MBLK_CODE=1) 
+
+  # Since Buster can be also server, it needs full athentication IOC_FULL_AUTHENTICATION (2). 
+  add_definitions(-DIOC_AUTHENTICATION_CODE=2) 
+
   # ESP-IFD only: Include IDF project setup and declare the project.
   include($ENV{IDF_PATH}/tools/cmake/project.cmake)
   project(${E_PROJECT})
-
-  # include build information common to all projects.
-  include("${E_UP}/eosal-defs-espidf.txt")
 
 else()
   project(${E_PROJECT})
