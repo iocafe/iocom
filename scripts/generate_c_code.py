@@ -43,6 +43,26 @@ def setup_environment(confpath, hw, coderoot, pythoncmd):
     MYINTERMEDIATE = MYCONFIG + '/intermediate'
     CFILES = []
 
+def error(message):
+    # Print an error message and stop with a failure status.
+    #
+    # The message is written to stderr on purpose: build scripts (for example
+    # examples/buster/scripts/config_to_c_code.py) run this script with
+    # os.popen(), which captures stdout only. Anything printed to stdout would
+    # be read into a variable and thrown away, so an error message printed with
+    # print() would never be seen by whoever runs the build. Writing to stderr
+    # also makes the message stand out from the normal build output.
+    #
+    # The exit status must be non-zero as well, so that the channel
+    # "build -> config_to_c_code.py -> generate_c_code.py" ends up reporting a
+    # failure instead of succeeding when no C code was generated.
+    #
+    # sys.exit() instead of exit(): exit() is injected by the site module, so it
+    # is a NameError under "python -S" or in an embedded interpreter, and that
+    # NameError would hide the message below.
+    sys.stderr.write("generate_c_code.py: " + message + "\n")
+    sys.exit(1)
+
 def append_subdirectories(subdirs, path):
     try:
         dirlist = [fname for fname in os.listdir(path) if os.path.isdir(os.path.join(path, fname))]
@@ -52,26 +72,27 @@ def append_subdirectories(subdirs, path):
         if not fname in subdirs:
             subdirs.append(fname)
 
-def get_exact_path(fname, confdir):
-    path = MYCONFIG + '/' + confdir + '/' + MYHW + '/' + fname
-    if os.path.exists(path):
-        return path
-    path = MYCONFIG + '/' + confdir + '/' + fname
-    if os.path.exists(path):
-        return path
-    path = MYIMPORTS + '/' + confdir + '/' + MYHW + '/' + fname
-    if os.path.exists(path):
-        return path
-    path = MYIMPORTS + '/' + confdir + '/' + fname
-    if os.path.exists(path):
-        return path
+def path_candidates(fname, confdir):
+    # List the places where get_exact_path() looks for the file, in search order.
+    # Kept separate so that error messages can tell where the file was expected
+    # to be. The IO device's own configuration is searched first, then the
+    # general purpose configuration in iocom/config (see config/readme.txt).
+    candidates = [
+        MYCONFIG + '/' + confdir + '/' + MYHW + '/' + fname,
+        MYCONFIG + '/' + confdir + '/' + fname,
+        MYIMPORTS + '/' + confdir + '/' + MYHW + '/' + fname,
+        MYIMPORTS + '/' + confdir + '/' + fname,
+    ]
 
     # Check also intermediate directory
     if fname != "merge.json":
-        path = MYCONFIG + '/intermediate/' + MYHW + '/' + fname
-        if os.path.exists(path):
-            return path
-        path = MYCONFIG + '/intermediate/' + fname
+        candidates.append(MYCONFIG + '/intermediate/' + MYHW + '/' + fname)
+        candidates.append(MYCONFIG + '/intermediate/' + fname)
+
+    return candidates
+
+def get_exact_path(fname, confdir):
+    for path in path_candidates(fname, confdir):
         if os.path.exists(path):
             return path
 
@@ -85,7 +106,7 @@ def read_json(fname, confdir):
     if read_file:
         data = json.load(read_file)
         return data
-    print ("oenerate_c_code.py: Reading JSON file " + path + " failed")
+    sys.stderr.write("generate_c_code.py: Reading JSON file " + path + " failed\n")
     return None
 
 def merge_jsons(default_file, confdir):
@@ -96,8 +117,7 @@ def merge_jsons(default_file, confdir):
     else:
         merge_list = merge_data.get('merge', None)
         if merge_list == None:
-            print("oenerate_c_code.py: Merge data for '" + confdir + "' is erronous.")
-            exit()
+            error("Merge data for '" + confdir + "' is erronous.")
         rval = merge_list[0]
     rval, ext = os.path.splitext(rval)
     cmd = MERGEJSON
@@ -108,8 +128,7 @@ def merge_jsons(default_file, confdir):
             if path == None:
                 if merge_data == None:
                     return None
-                print("oenerate_c_code.py: File '" + f + "' not found for '" + confdir + "'.")
-                exit()
+                error("File '" + f + "' not found for '" + confdir + "'. Searched in:\n  " + "\n  ".join(path_candidates(f, confdir)))
             cmd += ' ' + path
     cmd += ' -o ' + MYINTERMEDIATE + '/' + MYHW + '/' + rval + '-merged.json'
     runcmd(cmd)
@@ -234,6 +253,11 @@ def generate_c_for_hardware(slavedevices, server_flag, common_c_file):
             parameters_to_c(parameters_name)
 
     signals_name = merge_jsons('signals.json', 'signals')
+    # SIGNALS are the one configuration which is always used, so it must be
+    # there. Without this check a wrong configuration path fails later with an
+    # unhelpful "unsupported operand type(s) for +: 'NoneType' and 'str'".
+    if signals_name == None:
+        error("Configuration file 'signals.json' not found for hardware '" + MYHW + "'. Searched in:\n  " + "\n  ".join(path_candidates('signals.json', 'signals')))
     pins_name = merge_jsons('pins_io.json', 'pins')
     network_name = merge_jsons('network_defaults.json', 'network')
     accounts_name = merge_jsons('account_defaults.json', 'accounts')
@@ -328,17 +352,26 @@ def mymain():
                 sourcepaths.append(sys.argv[i])
 
     if len(sourcepaths) < 1:
-        print("oenerate_c_code.py: No source files")
-        exit()
+        error("No source files")
 
-        # sourcepaths.append('/coderoot/iocom/examples/candy/config')
-        # sourcepaths.append('/coderoot/iocom/examples/gina/config')
+    # Check the configuration paths here, while the command line is still at
+    # hand. If a path is misspelled the error message can then name the exact
+    # path which was given, instead of failing later while looking for a JSON
+    # file somewhere below a directory which does not exist.
+    for confpath in sourcepaths:
+        if not os.path.isdir(confpath):
+            error("Configuration path '" + confpath + "' is not a directory.")
 
-        # 'python c:/coderoot/iocom/scripts/generate_c_code.py c:/coderoot/iocom/examples/buster/config -r c:/coderoot -p python -d c:/coderoot/iocom/examples/minion,grumpy -l c:/coderoot/iocom/extensions/ioserver -a controller-static'
-        # sourcepaths.append('/coderoot/iocom/examples/buster/config')
-        # slavedevices.append("c:/coderoot/iocom/examples/minion,grumpy")
-        # conflibs.append("c:/coderoot/iocom/extensions/ioserver")
-        # server_flag = "controller-static"
+    # The arguments are normally given on the command line. These commented-out
+    # assignments are kept as an example for running the script by hand.
+    # sourcepaths.append('/coderoot/iocom/examples/candy/config')
+    # sourcepaths.append('/coderoot/iocom/examples/gina/config')
+
+    # 'python c:/coderoot/iocom/scripts/generate_c_code.py c:/coderoot/iocom/examples/buster/config -r c:/coderoot -p python -d c:/coderoot/iocom/examples/minion,grumpy -l c:/coderoot/iocom/extensions/ioserver -a controller-static'
+    # sourcepaths.append('/coderoot/iocom/examples/buster/config')
+    # slavedevices.append("c:/coderoot/iocom/examples/minion,grumpy")
+    # conflibs.append("c:/coderoot/iocom/extensions/ioserver")
+    # server_flag = "controller-static"
     
     if platform.system() == 'Windows':
         MYPYTHON = 'python'
