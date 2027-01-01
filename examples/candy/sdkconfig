@@ -4528,15 +4528,6 @@ CONFIG_CAMERA_SENSOR_MOTOR_DETECT_METHOD_DYNAMIC_LINK=y
 # end of Espressif Camera Sensors Configurations
 
 #
-# ESP H264 Configuration
-#
-# default:
-CONFIG_ESP_H264_DECODER_IRAM=y
-# default:
-# CONFIG_ESP_H264_DUAL_TASK is not set
-# end of ESP H264 Configuration
-
-#
 # Espressif Image Process Algorithm Configuration
 #
 # default:
@@ -4735,6 +4726,15 @@ CONFIG_UVC_CHECK_PAYLOAD_HEADER_EOH=y
 # default:
 CONFIG_UVC_CHECK_PAYLOAD_HEADER_ERR=y
 # end of USB HOST UVC
+
+#
+# ESP H264 Configuration
+#
+# default:
+CONFIG_ESP_H264_DECODER_IRAM=y
+# default:
+# CONFIG_ESP_H264_DUAL_TASK is not set
+# end of ESP H264 Configuration
 # end of Component config
 
 # default:

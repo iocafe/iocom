@@ -26,27 +26,16 @@ file(GLOB srcs "${COMPONENT_PATH}/*.c" "${COMPONENT_PATH}/*.cpp")
 set(requires ${E_REQUIRES})
 list(APPEND requires "iodevice")
 
-# if(IDF_TARGET STREQUAL "esp32p4" OR IDF_TARGET STREQUAL "esp32s3")
-#     list(APPEND requires esp_video)
-# else()
-    # list(APPEND requires esp32-camera)
-# endif()
-
 # Set include path for the project and for IO pin and communication signal configuration (for this hardware).
 set(includes ${E_INCLUDE_DIRS})
-# list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
-#list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
-
-# set(priv_includes "${COMPONENT_DIR}")
-# list(APPEND priv_includes "${COMPONENT_DIR}/config/include/${E_HW}")
-set(priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
-list(APPEND priv_includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
+list(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}")
+ist(APPEND includes "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/config/include/${E_HW}")
 
 set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
 # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
 
 # Register eosal as ESP-IDF component.
-idf_component_register(SRCS "${srcs}" INCLUDE_DIRS "${includes}" PRIV_INCLUDE_DIRS "${priv_includes}" REQUIRES "${requires}" )
+idf_component_register(SRCS "${srcs}" INCLUDE_DIRS "${includes}" REQUIRES "${requires}" )
 
 # Example: disable -Wunused-variable for this component
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-missing-field-initializers)

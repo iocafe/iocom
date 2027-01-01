@@ -17,7 +17,6 @@ if (DEFINED ESP_PLATFORM)
   # Add ESP32 component directories. 
   set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
   list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
-  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/managed_components/espressif__esp_video")
   
   # Enable iocom dynamic memory block code. Buster example uses dynamic memory blocks 
   # for storing configuration and state information, so this is needed. 
@@ -39,7 +38,7 @@ if (DEFINED ESP_PLATFORM)
 else()
   project(${E_PROJECT})
 
-  # include build information common to all projects.
+  # include build information common to the most builds.
   include("$ENV{E_ROOT}/eosal/osbuild/cmakedefs/eosal-defs.txt")
 
   # Select hardware setup to use (IO pins, etc)
