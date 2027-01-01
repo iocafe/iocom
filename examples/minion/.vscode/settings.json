@@ -1,3 +1,4 @@
 {
-    "python.pythonPath": "/home/john/.platformio/penv/bin/python"
+    "python.pythonPath": "/home/john/.platformio/penv/bin/python",
+    "idf.currentSetup": "/home/iocafe/.espressif/v6.2-beta1/esp-idf"
 }
