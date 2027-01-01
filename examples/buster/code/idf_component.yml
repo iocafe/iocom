@@ -2,7 +2,7 @@
 dependencies:
   ## Required IDF version
   idf:
-    version: '>=4.1.0'
+    version: '>=6.0.0'
   # # Put list of dependencies here
   # # For components maintained by Espressif:
   # component: "~1.0.0"
@@ -14,4 +14,13 @@ dependencies:
   #   # `public` flag doesn't have an effect dependencies of the `main` component.
   #   # All dependencies of `main` are public by default.
   #   public: true
-  espressif/esp_video: ^2.6.0
+  espressif/esp_video:
+    version: "^2.6.0"
+    rules:
+      - if: "target in [esp32p4, esp32s3]"
+
+  # Included on original ESP32 or ESP32-S2
+  espressif/esp32-camera:
+    version: "^2.0.0"
+    rules:
+      - if: "target in [esp32, esp32s2]"
