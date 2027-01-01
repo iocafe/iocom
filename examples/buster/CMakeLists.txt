@@ -17,9 +17,7 @@ if (DEFINED ESP_PLATFORM)
   # Add ESP32 component directories. 
   set(EXTRA_COMPONENT_DIRS ${E_EXTRA_COMPONENT_DIRS})
   list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/code")
-
-  # set(COMPONENTS "code")
-  # list(APPEND COMPONENTS "code")
+  # list(APPEND EXTRA_COMPONENT_DIRS "$ENV{E_ROOT}/iocom/examples/${E_PROJECT}/managed_components/espressif__esp_video")
   
   # Enable iocom dynamic memory block code. Buster example uses dynamic memory blocks 
   # for storing configuration and state information, so this is needed. 

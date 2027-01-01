@@ -14,7 +14,7 @@
   - To run as individual thread. Set up is the same: add_mblks(), setup_camera() and
     turn_camera_on_or_off(). But instead of run() call start_thread() function once.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the eobjects project and shall only be used,
+  Copyright 2021 Pekka Lehtikoski. This file is part of the eobjects project and shall only be used,
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept
   it fully.

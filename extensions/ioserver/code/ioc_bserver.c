@@ -10,7 +10,7 @@
   and API calls which are needed by typical basic server, much like ioc_ioboard does for IO boards.
   This layer is optional and written only for convinience.
 
-  Copyright 2020 Pekka Lehtikoski. This file is part of the iocom project and shall only be used,
+  Copyright 2021 Pekka Lehtikoski. This file is part of the iocom project and shall only be used,
   modified, and distributed under the terms of the project licensing. By continuing to use, modify,
   or distribute this file you indicate that you have read the license and understand and accept
   it fully.
